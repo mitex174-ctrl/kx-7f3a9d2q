@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fdf6ef" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Для моей киси 🐾</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Падающие сердечки и лапки -->
+  <div id="rain" class="rain" aria-hidden="true"></div>
+
+  <!-- Кнопка музыки -->
+  <button id="music-btn" class="music-btn" aria-label="Музыка">🎵</button>
+  <audio id="bgm" loop preload="auto">
+    <source src="assets/music/90-pompeya.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ЭКРАН 1: Вход и вопрос о дате -->
+  <section id="gate" class="screen active">
+    <div class="card gate-card">
+      <div class="cat-greet">🐱</div>
+      <h1 class="title">Привет, моя кися! 🐾</h1>
+      <p class="subtitle">Чтобы открыть это письмо, нужно кое-что вспомнить...</p>
+      <p class="question">Когда начались наши отношения?</p>
+
+      <div class="date-row">
+        <select id="d-day" aria-label="День"></select>
+        <select id="d-month" aria-label="Месяц"></select>
+        <select id="d-year" aria-label="Год"></select>
+      </div>
+
+      <button id="gate-btn" class="btn">Открыть письмо 💌</button>
+
+      <div id="gate-wrong" class="wrong hidden">
+        <span class="wrong-cat">😿</span>
+        <p>Эй, ну-ка вспоминай точнее!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 2: Признание -->
+  <section id="confession" class="screen">
+    <div class="card">
+      <div id="confession-text" class="confession-text"></div>
+      <div id="heart-btn" class="heart-btn hidden">❤️ Продолжить</div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: Счётчик -->
+  <section id="counter" class="screen">
+    <div class="card center">
+      <div class="paws">🐾</div>
+      <h2 class="counter-title">Мы вместе уже</h2>
+      <div id="cnt-days" class="big-number">0</div>
+      <div class="unit">дней</div>
+      <p id="cnt-rest" class="counter-rest">0 часов и 0 минут</p>
+      <p class="since">с 8 декабря 2024 💕</p>
+      <button id="to-ask" class="btn">Дальше</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 4: Свидание -->
+  <section id="ask" class="screen">
+    <div class="card center">
+      <div id="sad-cat" class="sad-cat hidden">😿</div>
+      <p class="question big">Ты согласна пойти со мной на свидание?</p>
+      <div class="btn-row">
+        <button id="yes-btn" class="btn yes">Да!</button>
+        <button id="no-btn" class="btn no">Нет</button>
+      </div>
+      <p id="no-note" class="no-note hidden"></p>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 5: Выбор активности -->
+  <section id="activities" class="screen">
+    <div class="card">
+      <h2 class="subtitle center">Куда пойдём? 🐾</h2>
+      <div class="cards">
+        <button class="act-card" data-act="Уютный ужин в ресторане (маке)">
+          <span class="act-emoji">🍔</span>
+          <span class="act-name">Уютный ужин<br/>в ресторане (маке)</span>
+        </button>
+        <button class="act-card" data-act="Кино + вкусняшки">
+          <span class="act-emoji">🎬</span>
+          <span class="act-name">Кино + вкусняшки</span>
+        </button>
+        <button class="act-card" data-act="Вечерняя прогулка">
+          <span class="act-emoji">🌙</span>
+          <span class="act-name">Вечерняя прогулка</span>
+        </button>
+        <button class="act-card" data-act="Хочу все 3 варианта)))">
+          <span class="act-emoji">😻</span>
+          <span class="act-name">Хочу все 3 варианта)))</span>
+        </button>
+      </div>
+      <p id="act-status" class="act-status hidden">Супер! Уже сообщаю парню 💕</p>
+      <button id="to-reasons" class="btn hidden">Ещё сюрприз 💌</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 6: Причины (конвертики) -->
+  <section id="reasons" class="screen">
+    <div class="card">
+      <h2 class="subtitle center">5 причин, почему я тебя люблю</h2>
+      <div class="envelopes" id="envelopes">
+        <button class="env" data-idx="0"><span class="env-cat">🐱</span><span class="env-label">1</span></button>
+        <button class="env" data-idx="1"><span class="env-cat">🐱</span><span class="env-label">2</span></button>
+        <button class="env" data-idx="2"><span class="env-cat">🐱</span><span class="env-label">3</span></button>
+        <button class="env" data-idx="3"><span class="env-cat">🐱</span><span class="env-label">4</span></button>
+        <button class="env" data-idx="4"><span class="env-cat">🐱</span><span class="env-label">5</span></button>
+      </div>
+      <div id="reason-card" class="reason-card hidden">
+        <div class="reason-photo" id="reason-photo">📸</div>
+        <p id="reason-text" class="reason-text"></p>
+        <button id="reason-close" class="btn ghost small">Спасибо 💕</button>
+      </div>
+      <button id="to-gallery" class="btn hidden">Ещё чуть-чуть ✨</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 7: Галерея -->
+  <section id="gallery" class="screen">
+    <div class="card">
+      <h2 class="subtitle center">Наши моменты 📸</h2>
+      <div class="slider" id="slider">
+        <div class="slide"><div class="photo">🐾</div><p class="caption">Фото 1 — подпись добавим</p></div>
+        <div class="slide"><div class="photo">🐾</div><p class="caption">Фото 2 — подпись добавим</p></div>
+        <div class="slide"><div class="photo">🐾</div><p class="caption">Фото 3 — подпись добавим</p></div>
+        <div class="slide"><div class="photo">🐾</div><p class="caption">Фото 4 — подпись добавим</p></div>
+        <div class="slide"><div class="photo">🐾</div><p class="caption">Фото 5 — подпись добавим</p></div>
+      </div>
+      <button id="to-ticket" class="btn">К подарку 🎁</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 8: Билет -->
+  <section id="ticket" class="screen">
+    <div class="card">
+      <div class="ticket">
+        <div class="ticket-head">
+          <span class="ticket-logo">🐾</span>
+          <div>
+            <div class="ticket-airline">LOVE AIRLINES</div>
+            <div class="ticket-route">ПК → КИСЯ</div>
+          </div>
+          <span class="ticket-class">VIP</span>
+        </div>
+        <div class="ticket-body">
+          <div class="ticket-field">
+            <span class="tf-label">Пассажир</span>
+            <span class="tf-value">Любимая кися</span>
+          </div>
+          <div class="ticket-field">
+            <span class="tf-label">Дата и время</span>
+            <span class="tf-value">8 декабря 2026, 12:00</span>
+          </div>
+          <div class="ticket-field">
+            <span class="tf-label">Дресс-код</span>
+            <span class="tf-value">Быть самой красивой (как всегда)</span>
+          </div>
+          <div class="ticket-field">
+            <span class="tf-label">Место</span>
+            <span class="tf-value">чуть позже спишемся</span>
+          </div>
+        </div>
+        <div class="ticket-foot">
+          <span class="barcode"></span>
+          <span class="ticket-note">сохрани скриншот 📸</span>
+        </div>
+      </div>
+      <button id="restart" class="btn ghost small">Пройти ещё раз 🐾</button>
+    </div>
+  </section>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
