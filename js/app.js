@@ -305,20 +305,33 @@
   // Собираем слайды по конфигу (по числу зашифрованных gallery-N.jpg.enc)
   const slider = $("#slider");
   const slideTotal = CFG.galleryCount || 5;
+  const slideBoxes = [];
+  const loadedSlides = new Set();
   $("#slide-total").textContent = slideTotal;
   for (let i = 1; i <= slideTotal; i++) {
     const slide = document.createElement("div");
     slide.className = "slide";
     slide.innerHTML = '<div class="photo"><img class="icon icon-lg" src="assets/icons/photo.svg" alt="" /></div>';
     slider.appendChild(slide);
+    slideBoxes.push(slide.querySelector(".photo"));
   }
-  // счётчик «N / 31»
+  // счётчик «N / 31» + подгрузка фото по мере листания
+  function ensureSlide(i) {
+    if (i < 0 || i >= slideTotal || loadedSlides.has(i) || !slideBoxes[i]) return;
+    loadedSlides.add(i);
+    loadPhoto(`gallery-${i + 1}`, slideBoxes[i]);
+  }
+
   slider.addEventListener(
     "scroll",
     () => {
       const w = slider.firstElementChild ? slider.firstElementChild.offsetWidth + 14 : 1;
       const idx = Math.min(slideTotal, Math.max(1, Math.round(slider.scrollLeft / w) + 1));
       $("#slide-idx").textContent = idx;
+      ensureSlide(idx - 2);
+      ensureSlide(idx - 1);
+      ensureSlide(idx);
+      ensureSlide(idx + 1);
     },
     { passive: true }
   );
@@ -327,7 +340,8 @@
   function loadGalleryPhotos() {
     if (galleryLoaded) return;
     galleryLoaded = true;
-    $$("#slider .photo").forEach((box, i) => loadPhoto(`gallery-${i + 1}`, box));
+    ensureSlide(0);
+    ensureSlide(1);
   }
 
   $("#to-ticket").addEventListener("click", () => show("ticket"));
