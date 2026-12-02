@@ -435,6 +435,11 @@ body {
 }
 .ticket-note { font-size: 12px; color: var(--rose); margin-left: 12px; white-space: nowrap; }
 
+/* ===== Иконки вместо эмодзи ===== */
+.icon { display: inline-block; width: 24px; height: 24px; vertical-align: middle; }
+.icon-md { width: 40px; height: 40px; }
+.icon-lg { width: 64px; height: 64px; }
+
 /* ===== Мобильная адаптация ===== */
 @media (max-width: 420px) {
   body { padding: 14px 10px; }
@@ -445,3 +450,14 @@ body {
   .cards { grid-template-columns: 1fr; }
   .slide { flex-basis: 86%; }
 }
+
+/* ===== Размеры иконок в конкретных местах ===== */
+.cat-greet .icon { width: 92px; height: 92px; }
+.wrong-cat .icon { width: 54px; height: 54px; }
+.act-emoji .icon { width: 48px; height: 48px; }
+.env-cat { position: relative; z-index: 1; margin-top: 12px; width: 36px; height: 36px; }
+.reason-photo .icon { width: 60px; height: 60px; }
+.photo .icon { width: 56px; height: 56px; }
+.ticket-logo .icon { filter: brightness(0) invert(1); }
+.music-btn .icon { width: 24px; height: 24px; }
+.music-btn.playing .icon { filter: hue-rotate(300deg) saturate(1.4); }

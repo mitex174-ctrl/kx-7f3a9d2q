@@ -87,10 +87,13 @@
     };
   }
 
-  /* ---------- Падающие сердечки ---------- */
+  /* ---------- Падающие сердечки и лапки ----------
+     Базовые эмодзи убраны по просьбе — включим обратно,
+     когда подключим стикеры (assets/stickers/*.webm). */
+  const RAIN_ON = false;
   const rainEl = $("#rain");
   const RAIN_EMOJI = ["❤️", "💕", "🐾", "🐱", "💗"];
-  setInterval(() => {
+  if (RAIN_ON) setInterval(() => {
     if (document.hidden || rainEl.children.length > 28) return;
     const span = document.createElement("span");
     span.textContent = RAIN_EMOJI[Math.floor(Math.random() * RAIN_EMOJI.length)];
@@ -279,7 +282,7 @@
     env.addEventListener("click", () => {
       const idx = Number(env.dataset.idx);
       const box = $("#reason-photo");
-      box.textContent = "🐾";
+      box.innerHTML = '<img class="icon icon-lg" src="assets/icons/photo.svg" alt="" />';
       loadPhoto(`reason-${idx + 1}`, box);
       $("#reason-text").textContent = CFG.reasons[idx];
       $("#reason-card").classList.remove("hidden");

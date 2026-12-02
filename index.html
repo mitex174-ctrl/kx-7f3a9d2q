@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fdf6ef" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Для моей киси 🐾</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>" />
+  <link rel="icon" href="assets/icons/cat.svg" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -15,7 +15,7 @@
   <div id="rain" class="rain" aria-hidden="true"></div>
 
   <!-- Кнопка музыки -->
-  <button id="music-btn" class="music-btn" aria-label="Музыка">🎵</button>
+  <button id="music-btn" class="music-btn" aria-label="Музыка"><img class="icon" src="assets/icons/note.svg" alt="" /></button>
   <audio id="bgm" loop preload="auto">
     <source src="assets/music/90-pompeya.mp3" type="audio/mpeg" />
   </audio>
@@ -23,7 +23,7 @@
   <!-- ЭКРАН 1: Вход и вопрос о дате -->
   <section id="gate" class="screen active">
     <div class="card gate-card">
-      <div class="cat-greet">🐱</div>
+      <div class="cat-greet"><img class="icon icon-lg" src="assets/icons/cat.svg" alt="" /></div>
       <h1 class="title">Привет, моя кися! 🐾</h1>
       <p class="subtitle">Чтобы открыть это письмо, нужно кое-что вспомнить...</p>
       <p class="question">Когда начались наши отношения?</p>
@@ -37,7 +37,7 @@
       <button id="gate-btn" class="btn">Открыть письмо 💌</button>
 
       <div id="gate-wrong" class="wrong hidden">
-        <span class="wrong-cat">😿</span>
+        <span class="wrong-cat"><img class="icon icon-lg" src="assets/icons/cat-sad.svg" alt="" /></span>
         <p>Эй, ну-ка вспоминай точнее!</p>
       </div>
     </div>
@@ -54,7 +54,7 @@
   <!-- ЭКРАН 3: Счётчик -->
   <section id="counter" class="screen">
     <div class="card center">
-      <div class="paws">🐾</div>
+      <div class="paws"><img class="icon icon-md" src="assets/icons/paw.svg" alt="" /></div>
       <h2 class="counter-title">Мы вместе уже</h2>
       <div id="cnt-days" class="big-number">0</div>
       <div class="unit">дней</div>
@@ -67,7 +67,7 @@
   <!-- ЭКРАН 4: Свидание -->
   <section id="ask" class="screen">
     <div class="card center">
-      <div id="sad-cat" class="sad-cat hidden">😿</div>
+      <div id="sad-cat" class="sad-cat hidden"><img class="icon icon-lg" src="assets/icons/cat-sad.svg" alt="" /></div>
       <p class="question big">Ты согласна пойти со мной на свидание?</p>
       <div class="btn-row">
         <button id="yes-btn" class="btn yes">Да!</button>
@@ -83,19 +83,19 @@
       <h2 class="subtitle center">Куда пойдём? 🐾</h2>
       <div class="cards">
         <button class="act-card" data-act="Уютный ужин в ресторане (маке)">
-          <span class="act-emoji">🍔</span>
+          <span class="act-emoji"><img class="icon icon-md" src="assets/icons/food.svg" alt="" /></span>
           <span class="act-name">Уютный ужин<br/>в ресторане (маке)</span>
         </button>
         <button class="act-card" data-act="Кино + вкусняшки">
-          <span class="act-emoji">🎬</span>
+          <span class="act-emoji"><img class="icon icon-md" src="assets/icons/film.svg" alt="" /></span>
           <span class="act-name">Кино + вкусняшки</span>
         </button>
         <button class="act-card" data-act="Вечерняя прогулка">
-          <span class="act-emoji">🌙</span>
+          <span class="act-emoji"><img class="icon icon-md" src="assets/icons/moon.svg" alt="" /></span>
           <span class="act-name">Вечерняя прогулка</span>
         </button>
         <button class="act-card" data-act="Хочу все 3 варианта)))">
-          <span class="act-emoji">😻</span>
+          <span class="act-emoji"><img class="icon icon-md" src="assets/icons/cat-love.svg" alt="" /></span>
           <span class="act-name">Хочу все 3 варианта)))</span>
         </button>
       </div>
@@ -109,14 +109,14 @@
     <div class="card">
       <h2 class="subtitle center">5 причин, почему я тебя люблю</h2>
       <div class="envelopes" id="envelopes">
-        <button class="env" data-idx="0"><span class="env-cat">🐱</span><span class="env-label">1</span></button>
-        <button class="env" data-idx="1"><span class="env-cat">🐱</span><span class="env-label">2</span></button>
-        <button class="env" data-idx="2"><span class="env-cat">🐱</span><span class="env-label">3</span></button>
-        <button class="env" data-idx="3"><span class="env-cat">🐱</span><span class="env-label">4</span></button>
-        <button class="env" data-idx="4"><span class="env-cat">🐱</span><span class="env-label">5</span></button>
+        <button class="env" data-idx="0"><img class="icon env-cat" src="assets/icons/cat.svg" alt="" /><span class="env-label">1</span></button>
+        <button class="env" data-idx="1"><img class="icon env-cat" src="assets/icons/cat.svg" alt="" /><span class="env-label">2</span></button>
+        <button class="env" data-idx="2"><img class="icon env-cat" src="assets/icons/cat.svg" alt="" /><span class="env-label">3</span></button>
+        <button class="env" data-idx="3"><img class="icon env-cat" src="assets/icons/cat.svg" alt="" /><span class="env-label">4</span></button>
+        <button class="env" data-idx="4"><img class="icon env-cat" src="assets/icons/cat.svg" alt="" /><span class="env-label">5</span></button>
       </div>
       <div id="reason-card" class="reason-card hidden">
-        <div class="reason-photo" id="reason-photo">📸</div>
+        <div class="reason-photo" id="reason-photo"><img class="icon icon-lg" src="assets/icons/photo.svg" alt="" /></div>
         <p id="reason-text" class="reason-text"></p>
         <button id="reason-close" class="btn ghost small">Спасибо 💕</button>
       </div>
@@ -129,11 +129,11 @@
     <div class="card">
       <h2 class="subtitle center">Наши моменты 📸</h2>
       <div class="slider" id="slider">
-        <div class="slide"><div class="photo">🐾</div><p class="caption">Фото 1 — подпись добавим</p></div>
-        <div class="slide"><div class="photo">🐾</div><p class="caption">Фото 2 — подпись добавим</p></div>
-        <div class="slide"><div class="photo">🐾</div><p class="caption">Фото 3 — подпись добавим</p></div>
-        <div class="slide"><div class="photo">🐾</div><p class="caption">Фото 4 — подпись добавим</p></div>
-        <div class="slide"><div class="photo">🐾</div><p class="caption">Фото 5 — подпись добавим</p></div>
+        <div class="slide"><div class="photo"><img class="icon icon-lg" src="assets/icons/photo.svg" alt="" /></div><p class="caption">Фото 1 — подпись добавим</p></div>
+        <div class="slide"><div class="photo"><img class="icon icon-lg" src="assets/icons/photo.svg" alt="" /></div><p class="caption">Фото 2 — подпись добавим</p></div>
+        <div class="slide"><div class="photo"><img class="icon icon-lg" src="assets/icons/photo.svg" alt="" /></div><p class="caption">Фото 3 — подпись добавим</p></div>
+        <div class="slide"><div class="photo"><img class="icon icon-lg" src="assets/icons/photo.svg" alt="" /></div><p class="caption">Фото 4 — подпись добавим</p></div>
+        <div class="slide"><div class="photo"><img class="icon icon-lg" src="assets/icons/photo.svg" alt="" /></div><p class="caption">Фото 5 — подпись добавим</p></div>
       </div>
       <button id="to-ticket" class="btn">К подарку 🎁</button>
     </div>
@@ -144,7 +144,7 @@
     <div class="card">
       <div class="ticket">
         <div class="ticket-head">
-          <span class="ticket-logo">🐾</span>
+          <span class="ticket-logo"><img class="icon icon-md" src="assets/icons/paw.svg" alt="" /></span>
           <div>
             <div class="ticket-airline">LOVE AIRLINES</div>
             <div class="ticket-route">ПК → КИСЯ</div>
