@@ -24,4 +24,7 @@ window.SITE_CONFIG = {
   ],
 
   musicSrc: "assets/music/90-pompeya.mp3",
+
+  // Сколько фото в галерее «Наши моменты»
+  galleryCount: 31,
 };

@@ -375,6 +375,7 @@ body {
 }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 .caption { font-size: 14px; color: var(--brown-soft); margin-top: 8px; }
+.slide-counter { text-align: center; font-size: 13px; color: var(--brown-soft); margin: 8px 0 0; }
 
 /* ===== Билет ===== */
 .ticket {

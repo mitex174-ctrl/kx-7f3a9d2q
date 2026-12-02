@@ -302,7 +302,27 @@
   $("#to-gallery").addEventListener("click", () => show("gallery"));
 
   /* ---------- ЭКРАН 7: галерея ---------- */
-  // Фото: assets/photos/gallery-1.jpg.enc (зашифровано) или gallery-1.jpg (заглушка)
+  // Собираем слайды по конфигу (по числу зашифрованных gallery-N.jpg.enc)
+  const slider = $("#slider");
+  const slideTotal = CFG.galleryCount || 5;
+  $("#slide-total").textContent = slideTotal;
+  for (let i = 1; i <= slideTotal; i++) {
+    const slide = document.createElement("div");
+    slide.className = "slide";
+    slide.innerHTML = '<div class="photo"><img class="icon icon-lg" src="assets/icons/photo.svg" alt="" /></div>';
+    slider.appendChild(slide);
+  }
+  // счётчик «N / 31»
+  slider.addEventListener(
+    "scroll",
+    () => {
+      const w = slider.firstElementChild ? slider.firstElementChild.offsetWidth + 14 : 1;
+      const idx = Math.min(slideTotal, Math.max(1, Math.round(slider.scrollLeft / w) + 1));
+      $("#slide-idx").textContent = idx;
+    },
+    { passive: true }
+  );
+
   let galleryLoaded = false;
   function loadGalleryPhotos() {
     if (galleryLoaded) return;
