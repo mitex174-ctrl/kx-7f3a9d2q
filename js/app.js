@@ -87,22 +87,24 @@
     };
   }
 
-  /* ---------- Падающие сердечки и лапки ----------
-     Базовые эмодзи убраны по просьбе — включим обратно,
-     когда подключим стикеры (assets/stickers/*.webm). */
-  const RAIN_ON = false;
+  /* ---------- Падающие стикеры на фоне ---------- */
+  const RAIN_ON = true;
   const rainEl = $("#rain");
-  const RAIN_EMOJI = ["❤️", "💕", "🐾", "🐱", "💗"];
-  if (RAIN_ON) setInterval(() => {
-    if (document.hidden || rainEl.children.length > 28) return;
-    const span = document.createElement("span");
-    span.textContent = RAIN_EMOJI[Math.floor(Math.random() * RAIN_EMOJI.length)];
-    span.style.left = Math.random() * 100 + "vw";
-    span.style.fontSize = 14 + Math.random() * 16 + "px";
-    span.style.animationDuration = 7 + Math.random() * 7 + "s";
-    rainEl.appendChild(span);
-    span.addEventListener("animationend", () => span.remove());
-  }, 900);
+  const RAIN_STICKER_COUNT = 6;
+  if (RAIN_ON)
+    setInterval(() => {
+      if (document.hidden || rainEl.children.length > 12) return;
+      const img = document.createElement("img");
+      img.src = `assets/stickers/rain-${1 + Math.floor(Math.random() * RAIN_STICKER_COUNT)}.webp`;
+      img.alt = "";
+      img.style.left = Math.random() * 90 + "vw";
+      const size = 38 + Math.random() * 42;
+      img.style.width = size + "px";
+      img.style.height = size + "px";
+      img.style.animationDuration = 9 + Math.random() * 8 + "s";
+      rainEl.appendChild(img);
+      img.addEventListener("animationend", () => img.remove());
+    }, 850);
 
   /* ---------- Музыка ---------- */
   const bgm = $("#bgm");

@@ -462,3 +462,27 @@ body {
 .ticket-logo .icon { filter: brightness(0) invert(1); }
 .music-btn .icon { width: 24px; height: 24px; }
 .music-btn.playing .icon { filter: hue-rotate(300deg) saturate(1.4); }
+
+/* ===== Стикеры (видео-стикеры из Telegram) ===== */
+.sticker-lg, .sticker-md, .sticker-act, .env-sticker {
+  display: block;
+  object-fit: cover;
+  margin: 0 auto;
+  background: #fff;
+}
+.sticker-lg { width: 116px; height: 116px; border-radius: 26px; box-shadow: var(--shadow); }
+.sticker-md { width: 68px; height: 68px; border-radius: 16px; box-shadow: 0 6px 14px rgba(160, 120, 110, 0.25); }
+.sticker-act { width: 48px; height: 48px; border-radius: 12px; }
+.env-sticker { width: 44px; height: 44px; border-radius: 10px; position: relative; z-index: 1; margin-top: 8px; }
+.cat-greet { display: flex; justify-content: center; }
+.wrong-cat, .sad-cat { text-align: center; }
+
+/* падающие стикеры на фоне */
+.rain img {
+  position: absolute;
+  top: -12vh;
+  border-radius: 30%;
+  opacity: 0.85;
+  will-change: transform;
+  box-shadow: 0 4px 10px rgba(160, 120, 110, 0.2);
+}
