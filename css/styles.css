@@ -485,4 +485,5 @@ body {
   opacity: 0.85;
   will-change: transform;
   box-shadow: 0 4px 10px rgba(160, 120, 110, 0.2);
+  animation: fall linear forwards;
 }
