@@ -16,6 +16,8 @@
     current = id;
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (id === "gallery") loadGalleryPhotos();
+    // стрелка на кнопку музыки — только на первом экране
+    document.querySelector(".music-arrow").classList.toggle("show", id === "gate");
   }
 
   /* ---------- Защита фото: расшифровка после ввода даты ----------

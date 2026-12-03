@@ -20,6 +20,14 @@
     <source src="assets/music/90-pompeya.mp3" type="audio/mpeg" />
   </audio>
 
+  <!-- Стрелка на кнопку музыки (показывается только на первом экране) -->
+  <div class="music-arrow" aria-hidden="true">
+    <svg viewBox="0 0 90 80">
+      <path d="M78 10 C 50 8, 24 26, 18 58" fill="none" stroke="#e8608a" stroke-width="6" stroke-linecap="round" />
+      <path d="M8 44 L18 66 L36 56" fill="none" stroke="#e8608a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+
   <!-- ЭКРАН 1: Вход и вопрос о дате -->
   <section id="gate" class="screen active">
     <div class="card gate-card">
@@ -37,13 +45,6 @@
       <button id="gate-btn" class="btn">Открыть письмо 💌</button>
 
       <p class="music-hint">Не забудь музычку 🎵</p>
-
-      <div class="music-arrow" aria-hidden="true">
-        <svg viewBox="0 0 90 80">
-          <path d="M78 10 C 50 8, 24 26, 18 58" fill="none" stroke="#e8608a" stroke-width="6" stroke-linecap="round" />
-          <path d="M8 44 L18 66 L36 56" fill="none" stroke="#e8608a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </div>
 
       <div id="gate-wrong" class="wrong hidden">
         <span class="wrong-cat"><img class="sticker-md" src="assets/stickers/wrong.webp" alt="" /></span>
