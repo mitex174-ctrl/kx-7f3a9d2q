@@ -464,7 +464,7 @@ body {
 .music-btn.playing .icon { filter: hue-rotate(300deg) saturate(1.4); }
 
 @media (max-width: 420px) {
-  .music-arrow { width: 66px; bottom: 56px; left: 2px; }
+  .music-arrow { width: 70px; bottom: 40px; left: 2px; }
 }
 
 /* ===== Стикеры (видео-стикеры из Telegram) ===== */
@@ -508,15 +508,15 @@ body {
 .music-arrow {
   position: fixed;
   left: 4px;
-  bottom: 62px;
-  width: 84px;
+  bottom: 44px;
+  width: 78px;
   z-index: 40;
   pointer-events: none;
-  animation: arrow-point 1.6s ease-in-out infinite;
-  transform-origin: bottom left;
+  animation: arrow-bounce 1.4s ease-in-out infinite;
+  filter: drop-shadow(0 2px 5px rgba(160, 120, 110, 0.4));
 }
 .music-arrow svg { width: 100%; height: auto; display: block; }
-@keyframes arrow-point {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  50% { transform: rotate(-9deg) translateY(5px); }
+@keyframes arrow-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
 }
