@@ -463,6 +463,10 @@ body {
 .music-btn .icon { width: 24px; height: 24px; }
 .music-btn.playing .icon { filter: hue-rotate(300deg) saturate(1.4); }
 
+@media (max-width: 420px) {
+  .music-arrow { width: 66px; bottom: 56px; left: 2px; }
+}
+
 /* ===== Стикеры (видео-стикеры из Telegram) ===== */
 .sticker-lg, .sticker-md, .sticker-act, .env-sticker {
   display: block;
@@ -486,4 +490,33 @@ body {
   will-change: transform;
   box-shadow: 0 4px 10px rgba(160, 120, 110, 0.2);
   animation: fall linear forwards;
+}
+
+/* ===== Надпись и стрелка про музыку на первом экране ===== */
+.music-hint {
+  text-align: center;
+  color: var(--rose);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 14px 0 0;
+  animation: hint-pulse 2s ease-in-out infinite;
+}
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+.music-arrow {
+  position: fixed;
+  left: 4px;
+  bottom: 62px;
+  width: 84px;
+  z-index: 40;
+  pointer-events: none;
+  animation: arrow-point 1.6s ease-in-out infinite;
+  transform-origin: bottom left;
+}
+.music-arrow svg { width: 100%; height: auto; display: block; }
+@keyframes arrow-point {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(-9deg) translateY(5px); }
 }
