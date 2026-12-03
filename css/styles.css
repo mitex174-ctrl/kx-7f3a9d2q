@@ -211,15 +211,15 @@ body {
 .confession-text.done::after { content: ""; }
 
 .heart-btn {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  padding: 10px 16px;
+  display: block;
+  width: fit-content;
+  margin: 20px auto 4px;
+  padding: 13px 26px;
   border-radius: 999px;
   background: linear-gradient(135deg, var(--rose), var(--rose-deep));
   color: #fff;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
   box-shadow: 0 8px 18px rgba(232, 96, 138, 0.4);
   animation: heart-pop 0.6s ease both, heartbeat 1.4s ease-in-out infinite 0.6s;

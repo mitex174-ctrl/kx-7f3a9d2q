@@ -87,24 +87,39 @@
     };
   }
 
-  /* ---------- Падающие стикеры на фоне ---------- */
+  /* ---------- Падающие стикеры + сердечки и лапки на фоне ---------- */
   const RAIN_ON = true;
   const rainEl = $("#rain");
   const RAIN_STICKER_COUNT = 6;
+  const RAIN_EMOJI = ["❤️", "💕", "🐾", "🐱", "💗"];
   if (RAIN_ON)
     setInterval(() => {
-      if (document.hidden || rainEl.children.length > 12) return;
-      const img = document.createElement("img");
-      img.src = `assets/stickers/rain-${1 + Math.floor(Math.random() * RAIN_STICKER_COUNT)}.webp`;
-      img.alt = "";
-      img.style.left = Math.random() * 90 + "vw";
-      const size = 38 + Math.random() * 42;
-      img.style.width = size + "px";
-      img.style.height = size + "px";
-      img.style.animationDuration = 9 + Math.random() * 8 + "s";
-      rainEl.appendChild(img);
-      img.addEventListener("animationend", () => img.remove());
-    }, 850);
+      if (document.hidden || rainEl.children.length > 22) return;
+      const stickers = rainEl.querySelectorAll("img").length;
+      const emojis = rainEl.querySelectorAll("span").length;
+      if (stickers < 8 && (emojis >= 12 || Math.random() < 0.5)) {
+        // стикер-котик
+        const img = document.createElement("img");
+        img.src = `assets/stickers/rain-${1 + Math.floor(Math.random() * RAIN_STICKER_COUNT)}.webp`;
+        img.alt = "";
+        img.style.left = Math.random() * 90 + "vw";
+        const size = 38 + Math.random() * 42;
+        img.style.width = size + "px";
+        img.style.height = size + "px";
+        img.style.animationDuration = 9 + Math.random() * 8 + "s";
+        rainEl.appendChild(img);
+        img.addEventListener("animationend", () => img.remove());
+      } else if (emojis < 12) {
+        // сердечко или лапка
+        const span = document.createElement("span");
+        span.textContent = RAIN_EMOJI[Math.floor(Math.random() * RAIN_EMOJI.length)];
+        span.style.left = Math.random() * 92 + "vw";
+        span.style.fontSize = 14 + Math.random() * 14 + "px";
+        span.style.animationDuration = 8 + Math.random() * 8 + "s";
+        rainEl.appendChild(span);
+        span.addEventListener("animationend", () => span.remove());
+      }
+    }, 700);
 
   /* ---------- Музыка ---------- */
   const bgm = $("#bgm");
@@ -183,7 +198,7 @@
         confText.classList.add("done");
         setTimeout(() => {
           if (current === "confession") heartBtn.classList.remove("hidden");
-        }, 5000);
+        }, 1000);
       }
     };
     type();
